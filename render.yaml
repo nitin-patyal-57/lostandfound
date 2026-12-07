@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: campusfind-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 4000
+      - key: NODE_ENV
+        value: production
+      - key: MATCH_THRESHOLD
+        value: "90"
