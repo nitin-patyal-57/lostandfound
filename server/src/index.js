@@ -28,6 +28,22 @@ app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "campusfind" }));
 
+app.get("/", (_req, res) => {
+  res.json({
+    service: "CampusFind API",
+    status: "running",
+    health: "/api/health",
+    docs: "Frontend is separate (Vercel). Set VITE_API_URL to this origin.",
+    endpoints: [
+      "POST /api/auth/register",
+      "POST /api/auth/login",
+      "GET /api/items",
+      "POST /api/items",
+      "GET /api/notifications",
+    ],
+  });
+});
+
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(err.status || 500).json({ message: err.message || "Server error" });
