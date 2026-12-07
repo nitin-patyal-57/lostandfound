@@ -1,4 +1,6 @@
-const BASE = (import.meta.env.VITE_API_URL || "http://localhost:4000") + "/api";
+// Same-origin by default (Vite proxy in dev). Set VITE_API_URL for production
+// e.g. VITE_API_URL=https://your-api.onrender.com
+const BASE = (import.meta.env.VITE_API_URL || "") + "/api";
 
 function getToken() {
   return localStorage.getItem("cf_token");
