@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment
+server/.env
+.env
+.env.local
+
+# Build output
+client/dist/
+dist/
+
+# Uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Vite
+*.local
