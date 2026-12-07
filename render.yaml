@@ -7,8 +7,6 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: MONGO_URI
-        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: PORT
@@ -17,3 +15,5 @@ services:
         value: production
       - key: MATCH_THRESHOLD
         value: "90"
+      - key: DB_MODE
+        value: memory

@@ -4,6 +4,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import { connectDB } from "./config/db.js";
+import { seedAdmin } from "../seed.js";
 import authRoutes from "./routes/auth.js";
 import itemRoutes from "./routes/items.js";
 import claimRoutes from "./routes/claims.js";
@@ -34,7 +35,8 @@ app.use((err, _req, res, _next) => {
 
 const PORT = process.env.PORT || 4000;
 connectDB()
-  .then(() => {
+  .then(async () => {
+    await seedAdmin();
     app.listen(PORT, () => console.log(`CampusFind API on http://localhost:${PORT}`));
   })
   .catch((err) => {

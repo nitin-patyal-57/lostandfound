@@ -1,15 +1,12 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
-import mongoose from "mongoose";
 import User from "./src/models/User.js";
 
-await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/campusfind");
+export async function seedAdmin() {
+  const email = "admin@campusfind.edu";
+  const existing = await User.findOne({ email });
+  if (existing) return;
 
-const email = "admin@campusfind.edu";
-const existing = await User.findOne({ email });
-if (existing) {
-  console.log("Admin already exists:", email);
-} else {
   await User.create({
     name: "CampusFind Admin",
     email,
@@ -17,7 +14,13 @@ if (existing) {
     role: "admin",
     rollNo: "ADMIN",
   });
-  console.log("Created admin:", email, "/ admin123");
+  console.log("Seeded admin:", email, "/ admin123");
 }
 
-await mongoose.disconnect();
+// run standalone: node seed.js
+if (process.argv[1] && process.argv[1].endsWith("seed.js")) {
+  const { connectDB } = await import("./src/config/db.js");
+  await connectDB();
+  await seedAdmin();
+  process.exit(0);
+}
